@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="description" content="北京怀柔 · 雁栖湖校区非官方室外漫游。探索钟楼、图书馆及国科大桥。"><meta name="theme-color" content="#153d3b"><title>雁栖湖校区漫游 · 中国科学院大学 · 非官方样段</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dbe7e9;color:#193939;font:14px system-ui,"Microsoft Yahei",sans-serif;overflow:hidden}button{border:0;cursor:pointer;background:transparent;color:inherit;font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 16px;height:44px;border-radius:11px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65}button:hover{background:#e2efea}button:active,button.sel{background:#135953;color:white}#stage,#map{position:fixed;inset:0;width:100%;height:100%;cursor:grab}#stage:active,#map:active{cursor:grabbing}.card{background:#fffffff2;box-shadow:0 5px 26px #0b302d26,0 1px 3px #1334311a;border-radius:16px;backdrop-filter:blur(12px);display:flex;position:fixed;padding:5px;align-items:center}header{top:22px;left:24px;padding:12px 19px 12px 14px!important;gap:12px}header svg{color:#ac5039;width:38px;height:44px;stroke-width:1.28}h1{font-size:20px;letter-spacing:1px;margin:0 0 2px;line-height:1.25}small{font-size:11px;letter-spacing:.9px;color:#506665}nav{right:24px;top:22px}nav button:last-child{padding:0;width:44px;margin-left:5px}#dock,#tip,#status,#zoom{bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}#dock{padding:7px;gap:2px}#dock svg{width:23px;height:23px}#dock button{height:48px}#tip,#status{position:fixed;bottom:100px;color:white;background:#173433cb;font-size:12px;letter-spacing:.65px;padding:7px 15px;border-radius:20px;white-space:nowrap;pointer-events:none}#status{bottom:auto;top:46%;font-size:15px}#comp{position:fixed;right:26px;top:95px;border-radius:50%;display:grid;justify-items:center;width:52px;height:52px;align-content:center;font:bold 11px Arial}#comp svg{width:22px;height:26px;stroke:none;fill:#af523d}#comp span{position:absolute;top:-16px;text-shadow:0 0 4px white}#pad{position:fixed;bottom:115px;left:20px;display:none;grid-template-columns:repeat(3,54px);gap:4px}#pad button{height:54px;background:#153837ce;color:white;border:1px solid #fff9;border-radius:15px}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}#pad button.on{background:#208271}#map{background:#f3f1e6;stroke:none;fill:#b1c991}#map text{font:bold 12px system-ui;fill:#273e40;text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:2px}#zoom{gap:4px}#notice{position:fixed;top:105px;left:24px;padding:10px 15px;font-size:13px;background:#183736;color:white;border-radius:12px} [hidden]{display:none!important}
+@media(max-width:740px),(pointer:coarse){.walking #pad{display:grid}.walking #tip{display:none}#dock button{flex-direction:column;font-size:11px;gap:3px;padding:0;flex:1;height:54px}#dock{width:min(96%,470px);bottom:max(13px,env(safe-area-inset-bottom));padding:4px}#tip{bottom:86px;font-size:11px}header{top:12px;left:10px;padding:9px!important;gap:6px}header svg{width:24px;height:33px}h1{font-size:15px;letter-spacing:0}small{font-size:9px;letter-spacing:0}nav{right:10px;top:12px;padding:4px!important}nav button{font-size:12px;padding:0 9px;height:43px}nav button:not(:last-child) svg{display:none}nav button:last-child{width:38px;margin:0}#comp{top:91px;right:12px;width:38px;height:38px}#notice{top:75px;left:10px;font-size:11px}#status{font-size:12px}}@media(max-height:485px){#pad{bottom:85px;transform:scale(.82);transform-origin:bottom left}#tip,#comp{display:none}}
+#inspect{top:105px;left:24px;padding:0 15px;border-radius:12px}#inspect:hover{color:#137368}#detailbar{bottom:25px;left:50%;transform:translateX(-50%);white-space:nowrap;gap:5px}#which{min-width:164px;text-align:center;font-weight:600}#exit{color:white;background:#135953}#detailbar button{font-size:18px}#detailbar #exit{font-size:14px}
+@media(max-width:740px){#inspect{left:10px;top:75px;font-size:12px;height:39px;padding:0 10px}#detailbar{gap:1px;bottom:14px}#which{min-width:132px;font-size:12px}#detailbar button{padding:0 11px}}
+#time3{top:158px;left:24px;padding:4px;border-radius:14px}#time3 button{height:36px;padding:0 12px;font-size:13px}
+@media(max-width:740px){#time3{top:124px;left:10px}#time3 button{font-size:12px;padding:0 10px}header h1{font-size:14px}}
+@media(max-height:500px){#time3{left:auto;right:12px;top:78px}}
+@media(max-width:355px){header svg{display:none}header h1{font-size:13px}}
+</style></head>
+<body>
+<canvas id="stage"></canvas>
+<svg id="map" viewBox="-260 -190 670 458" hidden>
+<path d="M-510-310H700V390H-510Z" fill="#dee8cf"/>
+<path d="M-240-90H66V202H-240Z M131-122H362V196H131Z" fill="#f7f4e9"/>
+<path stroke="#bfc5bf" stroke-width="28" d="M96-400V430"/><path stroke="#fff" stroke-width="2" stroke-dasharray="7 5" d="M96-400V430"/>
+<path d="M-52 33H1V123H-52Z M-110 23H-58V47H-110Z M-110 109H-58V133H-110Z M160 41H320V122H160Z"/>
+<path d="M-114 49H-54V107H-114Z" fill="#e3c6b4"/>
+<path d="M-204 32H-130V66H-182V90H-130V124H-204Z M-134-9H-4V8H-134Z M-111-53H-97V-9H-111Z M-56-53H-36V-9H-56Z M-125 146H-64V163H-125Z M-55 150H11V168H-55Z M193-117H249V14H193Z M296-64H344V8H296Z M185 141H330V159H185Z" fill="#cf9077"/>
+<path d="M16-12H176" stroke="#e39443" stroke-width="9"/><circle cx="0" cy="0" r="6" fill="#b0341a"/>
+<path d="M290 45Q247 88 321 119" stroke="#83b9ca" stroke-width="20"/>
+<text x="-165" y="83">图书馆</text><text x="-76" y="4">教一楼</text><text x="0" y="-12">钟楼</text><text x="-83" y="82">广场</text><text x="96" y="-22">国科大桥</text><text x="96" y="107">G111</text><text x="221" y="-47">体育中心</text><text x="320" y="-26">学生礼堂</text><text x="246" y="154">教二楼</text><text x="-38" y="-83">西 区</text><text x="217" y="81">东 区</text><text x="343" y="-110">↑ 北</text><circle id="loc" r="5" stroke="white" stroke-width="2" fill="#056d75" hidden/>
+</svg>
+<header class="card"><svg viewBox="0 0 36 46"><path d="M1 43H35M11 43V4L24 2V43M24 2L29 5V43M11 16H24M15 23V19H20V23ZM15 27V40M18 27V40M21 27V40M2 43V27L11 24M6 27V43M29 29L34 31V43"/><circle cx="17.5" cy="10" r="4"/><path d="M17.5 7.5V10L20 11"/></svg><div><h1>国科大 · 雁栖湖</h1><small>北京怀柔 · 非官方样段</small></div></header>
+<nav class="card"><button id="air" class="sel"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM2 13l10 6 10-6M2 17l10 6 10-6"/></svg>俯瞰</button><button id="walk"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 1-4 5-2 3 5 4 1M12 7l-2 8-5 6M10 14l5 3 2 5"/></svg>步行</button><button id="toggle" aria-label="地图" title="查看地图"><svg viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15M15 6v15"/></svg></button></nav>
+<div id="comp" class="card"><span>北</span><svg viewBox="0 0 20 28"><path d="M10 0 17 16 10 13 3 16Z"/><path fill="#8c9d9f" d="M10 28 17 16 10 13 3 16Z"/></svg></div>
+<button class="card" id="inspect" hidden><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>细看建筑</button>
+<div class="card" id="detailbar" hidden><button id="prev" aria-label="上一处">←</button><span id="which"></span><button id="next" aria-label="下一处">→</button><button id="exit">返回</button></div>
+<div id="time3" class="card" hidden aria-label="光线"></div><div id="status">正在构建校园场景…</div><div id="tip" hidden></div><div id="dock" class="card" hidden></div><div id="pad"></div>
+<div id="notice" hidden></div><div class="card" id="zoom" hidden><button id="less">−</button><button id="reset">范围示意图</button><button id="more">＋</button><button id="back">返回</button></div>
+<script>
+const $=id=>document.getElementById(id)
+let ready=false,mapped=false,scale=1,mx=75,my=39,dragMap
+function drawMap(){let w=670/scale,h=458/scale;$('map').setAttribute('viewBox',[mx-w/2,my-h/2,w,h].join(' '))}
+function zoomBy(t){scale=Math.max(.7,Math.min(7,scale*t));drawMap()}
+function showMap(v){
+ mapped=v;if(v){$('time3').hidden=true;$('inspect').hidden=true;$('detailbar').hidden=true}for(let i of ['map','zoom','notice'])$(i).toggleAttribute('hidden',!v)
+ for(let i of ['dock','tip','comp','pad','stage'])$(i).hidden=v
+ $('toggle').classList.toggle('sel',v);$('status').hidden=true
+ $('notice').textContent=(ready?'':'3D 暂不可用 · ')+'室外样段示意图 · 可拖动缩放'
+ $('back').textContent=ready?'返回':'重试'
+ if(!ready){$('air').hidden=$('walk').hidden=true}
+ if(v){document.dispatchEvent(new Event('pausewalk'));$('loc').toggleAttribute('hidden',!ready)}
+ else window.dispatchEvent(new Event('resize'))
+}
+$('toggle').onclick=()=>showMap(!mapped||!ready)
+$('more').onclick=()=>zoomBy(1.35);$('less').onclick=()=>zoomBy(.74);$('reset').onclick=()=>{mx=75;my=39;scale=1;drawMap()}
+$('back').onclick=()=>ready?showMap(false):location.reload()
+$('map').onwheel=e=>zoomBy(e.deltaY<0?1.15:.87)
+$('map').onpointerdown=e=>{dragMap=e;$('map').setPointerCapture(e.pointerId)}
+$('map').onpointermove=e=>{if(dragMap){let k=Math.max(670/innerWidth,458/innerHeight)/scale;mx=Math.max(-230,Math.min(350,mx+(dragMap.clientX-e.clientX)*k));my=Math.max(-130,Math.min(200,my+(dragMap.clientY-e.clientY)*k));dragMap=e;drawMap()}}
+$('map').onlostpointercapture=()=>dragMap=null
+function fail(){ready=false;showMap(true)}
+$('stage').addEventListener('webglcontextlost',fail)
+window.addEventListener('error',fail);setTimeout(()=>{if(!ready)fail()},15000)
+</script><script src="campus.js" onerror="fail()"></script></body></html>
