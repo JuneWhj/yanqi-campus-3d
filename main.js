@@ -49,8 +49,8 @@ setInterval(()=>{scene.userData.setHands();dirty=true},30000)
 const stops=[
  ['广场',-56,87,-.61,.16,'M2 20h20M4 16h16M6 12h12M12 12V2l7 2-7 3'],
  ['钟楼',13,36,.347,.48,'M6 22V3l12-1v20M4 22h16M9 12h6M10 15v4M14 15v4M15 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 5.7V7l1 .5'],
- ['图书馆',-83,81,Math.PI/2,.16,'M2 21h20M4 18V6h16v12M2 3h20M7 6v12M17 6v12M10 18v-6h4v6'],
- ['教一楼',-68,35,.04,.22,'M2 21h20M4 21V4h16v17M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5'],
+ ['图书馆',-83,81,Math.PI/2,.075,'M2 21h20M4 18V6h16v12M2 3h20M7 6v12M17 6v12M10 18v-6h4v6'],
+ ['教一楼',-69,35,0,.04,'M2 21h20M4 21V4h16v17M8 8h1m6 0h1M8 12h1m6 0h1M10 21v-5h4v5'],
  ['国科大桥',37,-12,-Math.PI/2,.084,'M2 17h20M2 16Q12 -4 22 16M7 10v10M17 10v10M12 7v10'],
  ['东区',266,28,-.74,.16,'M2 20h20M4 20V9l9-5v16M13 10h7v10M8 11v1m0 3v1m8-3v3']
 ]
@@ -69,7 +69,9 @@ const views=[
  ['礼堂西侧',296,9,-28,-1.31,.22,48,17,63,.33],
  ['钟室铜钟',0,36.98,0,.02,.06,7.7,5.4,16,3.15],
  ['西侧引桥',26,3.2,-12,-1.06,.22,21,14,32,.43],
- ['广场花坛',-80,1.21,45.6,.63,.145,11.2,7.8,17,.8]
+ ['广场花坛',-80,1.21,45.6,.63,.145,11.2,7.8,17,.8],
+ ['草叶与野花',-31,.15,34.17,-.28,.138,1.65,.81,4.6,2.98],
+ ['树下小憩',-99,.94,46,.33,.122,5.2,2.3,7.2,.55]
 ]
 let focus=-1,prevWalk=false,viewR=0,viewA=0,viewE=0
 function inspect(i){
@@ -102,8 +104,35 @@ function detailCamera(){
  cam.lookAt(a,h,b);cam.fov=cam.aspect<1?65:47
 }
 
+const entrances=[
+ ['图书馆',-143.72,81,Math.PI/2-.191,-.04,-134,81,-Math.PI/2],
+ ['教一楼',-69,6.12,0,-.04,-69,13,Math.PI],
+ ['学生礼堂',297.8,-25.6,-Math.PI/2+.083,.09,287,-25.6,Math.PI/2]
+]
+function currentRoom(){
+ if(!walking||focus>=0)return -1
+ if(x< -142.16&&x> -154&&Math.abs(z-78)<12)return 0
+ if(z<7.67&&z> -9&&Math.abs(x+69)<13)return 1
+ if(x>294.6&&x<336&&Math.abs(z+28)<12)return 2
+ return -1
+}
+function menu(v){
+ $('rooms').classList.toggle('open',v);$('choices').hidden=!v;$('inside').setAttribute('aria-expanded',String(v))
+}
+function relocate(i,exit=false){
+ const a=entrances[i];mode(true,[2,3,5][i])
+ x=a[exit?5:1];z=a[exit?6:2];yaw=a[exit?7:3];pitch=exit?0:a[4]
+ menu(false);dirty=true
+}
+$('inside').onclick=()=>{
+ const i=currentRoom()
+ if(i>=0)relocate(i,true)
+ else menu($('choices').hidden)
+}
+$('choices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>relocate(i))
 function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio,1.55));renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;dirty=true;ui()}
 function ui(){
+ $('rooms').hidden=focus>=0||mapped;menu(false)
  $('detailbar').hidden=focus<0||mapped
  $('inspect').hidden=focus>=0||mapped
  $('dock').hidden=focus>=0||mapped
@@ -153,7 +182,7 @@ canvas.onpointermove=e=>{
  else if(focus>=0){
  let v=views[focus]
  viewA=clamp(viewA-dx,v[4]-v[9],v[4]+v[9])
- viewE=clamp(viewE+dy,[-.61,-.61,-.084,-.084,.06,-.062,-.035,-.08,-.09,-.07,-.09][focus],[.82,.82,.52,.12,.7,.37,.82,.82,.22,.49,.39][focus])
+ viewE=clamp(viewE+dy,[-.61,-.61,-.084,-.084,.06,-.062,-.035,-.08,-.09,-.07,-.09,.044,.011][focus],[.82,.82,.52,.12,.7,.37,.82,.82,.22,.49,.39,.77,.49][focus])
  }
  else if(walking){yaw-=dx*lens;pitch=clamp(pitch-dy*lens,-1.36,1.49)}
  else{az-=dx;el=clamp(el+dy,.27,1.53)}
@@ -165,12 +194,12 @@ function valid(a,b){
  return !walls.some(([l,n,r,s])=>a>l&&a<r&&b>n&&b<s)
 }
 function floorY(){
- if(x>288.9&&x<294.22&&Math.abs(z+28)<11.9)return Math.min(1.48,(x-288.9)*.435)
+ if(x>288.9&&x<336&&Math.abs(z+28)<11.9)return Math.min(1.48,(x-288.9)*.435)
 
  if(x>=16&&x<=176&&Math.abs(z+12)<4.2)return scene.userData.bridgeY(x)+.09
- if(Math.abs(z-78)<12&&x< -117.23&&x> -142.4)return Math.min(4.64,(-117.23-x)*.364)+.07
+ if(Math.abs(z-78)<12&&x< -117.23&&x> -154)return Math.min(4.64,(-117.23-x)*.364)+.07
  if(Math.abs(x+8)<4.5&&Math.abs(z-78)<4.5)return .57
- if(Math.abs(x+69)<5.3&&z<10.9&&z>8)return .7
+ if(Math.abs(x+69)<13&&z<11&&z> -9)return z<8||Math.abs(x+69)<5.3?Math.min(.8,(11-z)*.346):0
  return 0
 }
 const lights=[
@@ -207,9 +236,18 @@ function draw(){
  $('loc').setAttribute('cx',focus>=0?views[focus][1]:walking?x:tx);$('loc').setAttribute('cy',focus>=0?views[focus][3]:walking?z:tz)
  $('comp').style.transform='rotate('+(walking?yaw:az)+'rad)'
  sky.position.copy(cam.position);cam.updateProjectionMatrix()
+ const current=currentRoom()
+ const entry=current<0?'进入室内':'走出'+entrances[current][0]
+ if($('entry').textContent!==entry){
+  menu(false);$('entry').textContent=entry
+  document.querySelector('header small').textContent=current<0?'北京怀柔 · 非官方样段':entrances[current][0]+' · 内饰示意'
+ }
+ scene.userData.grassAt(cam.position)
  renderer.render(scene,cam);dirty=false
 }
-let last=performance.now()
+let last=performance.now(),activity=0
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+scene.userData.animateVisitors(0)
 function loop(t){
  let dt=clamp((t-last)/1000,0,.1);last=t
  if(!mapped){
@@ -225,6 +263,9 @@ function loop(t){
  }
  }else{tx=clamp(tx+dx,-200,335);tz=clamp(tz+dz,-95,170)}
  dirty=true
+ }
+ if(!still.matches&&t-activity>80&&focus<0&&currentRoom()<0&&!document.hidden){
+  activity=t;scene.userData.animateVisitors(t*.001);dirty=true
  }
  if(dirty)draw()
  }
